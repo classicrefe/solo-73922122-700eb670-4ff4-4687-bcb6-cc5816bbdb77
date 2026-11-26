@@ -1,0 +1,78 @@
+{
+  "floor_language": "ja",
+  "booths": [
+    {
+      "id": "A",
+      "output_language": "en",
+      "understands": [
+        "ja"
+      ]
+    },
+    {
+      "id": "B",
+      "output_language": "fr",
+      "understands": [
+        "en"
+      ]
+    },
+    {
+      "id": "C",
+      "output_language": "de",
+      "understands": [
+        "ja"
+      ]
+    }
+  ],
+  "language": "ja",
+  "start_sample": 0,
+  "end_sample": 96000,
+  "ports": [
+    {
+      "id": "hall-1",
+      "start_sample": 0,
+      "switches": [
+        {
+          "at_sample": 0,
+          "source_kind": "floor"
+        },
+        {
+          "at_sample": 16000,
+          "source_kind": "booth",
+          "source_booth": "A"
+        }
+      ],
+      "wav_file": "hall-1.wav"
+    },
+    {
+      "id": "hall-2",
+      "start_sample": 32000,
+      "switches": [
+        {
+          "at_sample": 32000,
+          "source_kind": "booth",
+          "source_booth": "B"
+        },
+        {
+          "at_sample": 40000,
+          "source_kind": "floor"
+        },
+        {
+          "at_sample": 76000,
+          "source_kind": "disconnected"
+        }
+      ],
+      "wav_file": "hall-2.wav"
+    },
+    {
+      "id": "hall-3",
+      "start_sample": 70000,
+      "switches": [
+        {
+          "at_sample": 70000,
+          "source_kind": "floor"
+        }
+      ],
+      "wav_file": "hall-3.wav"
+    }
+  ]
+}

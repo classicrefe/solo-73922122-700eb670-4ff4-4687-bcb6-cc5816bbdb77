@@ -10,3 +10,26 @@ services:
       timeout: 3s
       retries: 5
       start_period: 5s
+
+  # 跨口取段演示: docker compose run --rm extract-demo
+  # 生成 3 路演示录音(含换口与缺录), 调用 interp-router 的 POST /extract,
+  # 结果 WAV 写到宿主机 ./demo-out/extract-ja.wav(容器内 /out)。
+  extract-demo:
+    build: .
+    profiles: ["demo"]
+    depends_on:
+      interp-router:
+        condition: service_healthy
+    volumes:
+      - ./examples:/examples:ro
+      - ./demo-out:/out
+    command:
+      - python
+      - /examples/extract_demo.py
+      - --base-url
+      - http://interp-router:8000
+      - --work-dir
+      - /tmp/demo
+      - --out
+      - /out/extract-ja.wav
+    restart: "no"
